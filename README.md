@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 09 Cinema — concept demo
 
-## Getting Started
+A clickable demo of online showtimes, seat booking, snacks, payment and e-tickets for
+[09 Cinema, Ado-Ekiti](https://www.instagram.com/09cinemang/). Built by Daniel Ikoyo as a pitch.
 
-First, run the development server:
+**No backend, no database.** Films, showtimes and bookings live in `src/lib/data.ts` and the
+browser's localStorage. Sold seats and box-office figures are simulated.
 
+## Tour
+| Page | What it shows |
+|---|---|
+| `/` | Featured film, now showing, today's schedule per hall, coming soon, experiences, visit info |
+| `/films/[id]` | Details, 7-day date picker, showtimes per hall with seats left |
+| `/book/...` | Seat map (10×10, centre aisle, VIP back rows, wheelchair spaces) → snacks → details → pay → e-ticket |
+| `/experiences` | Paint & Sip booking + payment, private screening enquiry, events (MKO screening, watch parties) |
+| `/my-tickets` | Tickets booked on this device |
+| `/admin` | Staff area — PIN **0909**. Today's sales & occupancy, bookings + check-in, edit films/showtimes, enquiries, reset demo |
+
+## Payments
+Set `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` to a **test** key (`pk_test_…`) to use the real Paystack popup
+(test card `4084 0840 8408 4081`, any future expiry, CVV `408`). Without it, a built-in demo checkout is used.
+
+## Run / deploy
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy: push to GitHub → import in Vercel (Hobby plan) → add the env var → deploy.
+Vercel Hobby is for non-commercial use, so the production site should move to a paid plan.
