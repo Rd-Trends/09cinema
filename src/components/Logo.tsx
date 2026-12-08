@@ -21,12 +21,12 @@ export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
 
 export function Logo({ tagline = true }: { tagline?: boolean }) {
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex min-w-0 items-center gap-2">
       <LogoMark className="h-8 w-auto" />
       <span className="leading-none">
         <span className="font-display block text-2xl tracking-[0.12em] text-white">CINEMA</span>
         {tagline && (
-          <span className="block text-[7px] font-semibold uppercase tracking-[0.3em] text-white/60">
+          <span className="block whitespace-nowrap text-[6.5px] font-semibold uppercase tracking-[0.22em] text-white/60 sm:text-[7px] sm:tracking-[0.3em]">
             ...where stories come alive
           </span>
         )}

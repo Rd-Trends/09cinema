@@ -28,17 +28,19 @@ export default function FilmView({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <Link href="/" className="text-sm text-white/50 hover:text-white">← All movies</Link>
-      <div className="mt-4 grid gap-8 md:grid-cols-[260px_1fr] [&>*]:min-w-0">
-        <Poster film={film} className="mx-auto max-w-[220px] shadow-2xl ring-1 ring-white/10 md:max-w-none" />
+      <div className="mt-4 grid grid-cols-[96px_1fr] items-start gap-x-4 gap-y-6 sm:grid-cols-[150px_1fr] md:grid-cols-[260px_1fr] md:gap-x-8">
+        <Poster film={film} className="shadow-2xl ring-1 ring-white/10 md:row-span-2" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-red-400">{film.genre}</p>
-          <h1 className="font-display mt-1 text-5xl leading-none sm:text-6xl">{film.title}</h1>
+          <h1 className="font-display mt-1 text-3xl leading-none sm:text-5xl md:text-6xl">{film.title}</h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             {[`Rated ${film.rating}`, runtimeLabel(film.runtime), film.language, `Released ${prettyDate(film.releaseDate)}`].map((t) => (
               <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-white/70 ring-1 ring-white/10">{t}</span>
             ))}
           </div>
-          <p className="mt-4 max-w-2xl text-white/80">{film.synopsis}</p>
+        </div>
+        <div className="col-span-2 md:col-span-1 md:col-start-2">
+          <p className="max-w-2xl text-white/80">{film.synopsis}</p>
           <p className="mt-2 text-sm text-white/50">Starring {film.cast}</p>
 
           {!firstBookable ? (

@@ -11,6 +11,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Grid children default to min-width:auto, which lets long content (seat maps,
+   date strips, nowrap rows) push the page wider than small phones. */
+.grid > * {
+  min-width: 0;
+}
+
 body {
   background: #07070a;
   color: #f4f4f5;
@@ -23,6 +29,7 @@ body {
 
 @utility btn-primary {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
@@ -42,6 +49,7 @@ body {
 
 @utility btn-ghost {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;

@@ -180,7 +180,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
   return (
     <div className="card p-4">
       <p className="text-xs text-white/50">{label}</p>
-      <p className="mt-1 text-2xl font-bold">{value}</p>
+      <p className="mt-1 text-[clamp(1.15rem,6vw,1.5rem)] font-bold break-words">{value}</p>
       {hint && <p className="text-[11px] text-white/30">{hint}</p>}
     </div>
   );

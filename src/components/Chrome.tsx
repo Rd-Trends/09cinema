@@ -51,7 +51,7 @@ export function Header() {
   if (path.startsWith("/admin")) return null;
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-[#07070a]/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" aria-label="09 Cinema home">
           <Logo />
         </Link>
@@ -62,7 +62,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/#now-showing" className="btn-primary px-4 py-2 text-sm">
+        <Link href="/#now-showing" className="btn-primary shrink-0 px-3.5 py-2 text-xs sm:px-4 sm:text-sm">
           Buy tickets
         </Link>
       </div>
