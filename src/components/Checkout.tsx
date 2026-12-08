@@ -4,39 +4,7 @@ import { useState } from "react";
 import { naira } from "@/lib/utils";
 import { makeRef } from "@/lib/store";
 
-const PAYSTACK_KEY = process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY;
-
-declare global {
-  interface Window {
-    PaystackPop?: new () => {
-      newTransaction: (o: {
-        key: string;
-        email: string;
-        amount: number;
-        reference?: string;
-        metadata?: unknown;
-        onSuccess: (t: { reference: string }) => void;
-        onCancel: () => void;
-      }) => void;
-    };
-  }
-}
-
-function loadPaystack(): Promise<void> {
-  if (window.PaystackPop) return Promise.resolve();
-  return new Promise((res, rej) => {
-    const s = document.createElement("script");
-    s.src = "https://js.paystack.co/v2/inline.js";
-    s.onload = () => res();
-    s.onerror = () => rej(new Error("Could not load Paystack"));
-    document.body.appendChild(s);
-  });
-}
-
-/**
- * Pays with Paystack (test mode) when NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY is set,
- * otherwise shows a built-in demo checkout. No real money moves either way.
- */
+/** Demo checkout (transfer / card / USSD). No real money moves. */
 export function PayButton({
   amount,
   email,
@@ -51,39 +19,13 @@ export function PayButton({
   disabled?: boolean;
 }) {
   const [demoRef, setDemoRef] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  async function pay() {
-    setError("");
-    const reference = makeRef(refPrefix);
-    if (!PAYSTACK_KEY) return setDemoRef(reference);
-    try {
-      setLoading(true);
-      await loadPaystack();
-      new window.PaystackPop!().newTransaction({
-        key: PAYSTACK_KEY,
-        email,
-        amount: amount * 100, // kobo
-        reference,
-        onSuccess: () => onPaid(reference),
-        onCancel: () => setLoading(false),
-      });
-    } catch {
-      setLoading(false);
-      setDemoRef(reference);
-    }
-  }
 
   return (
     <>
-      <button className="btn-primary w-full justify-center py-3.5 text-base" disabled={disabled || loading} onClick={pay}>
-        {loading ? "Opening secure checkout…" : `Pay ${naira(amount)}`}
+      <button className="btn-primary w-full justify-center py-3.5 text-base" disabled={disabled} onClick={() => setDemoRef(makeRef(refPrefix))}>
+        Pay {naira(amount)}
       </button>
-      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
-      <p className="mt-2 text-center text-[11px] text-white/40">
-        {PAYSTACK_KEY ? "Secured by Paystack · TEST MODE — use test card 4084 0840 8408 4081" : "Demo checkout — no real money is charged"}
-      </p>
+      <p className="mt-2 text-center text-[11px] text-white/40">Demo checkout — no real money is charged</p>
       {demoRef && <DemoCheckout amount={amount} email={email} onClose={() => setDemoRef(null)} onPaid={() => onPaid(demoRef)} />}
     </>
   );
@@ -152,7 +94,7 @@ function DemoCheckout({ amount, email, onClose, onPaid }: { amount: number; emai
               {method === "transfer" ? "I've sent the money" : method === "card" ? `Pay ${naira(amount)}` : "I've completed the USSD"}
             </button>
             <p className="mt-3 text-center text-[11px] text-zinc-400">
-              Demo checkout. In the live site this is Paystack (card, bank transfer, USSD).
+              Demo checkout. The live site would connect to a real payment provider such as Paystack.
             </p>
           </div>
         )}

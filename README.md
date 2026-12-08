@@ -17,13 +17,13 @@ browser's localStorage. Sold seats and box-office figures are simulated.
 | `/admin` | Staff area — PIN **0909**. Today's sales & occupancy, bookings + check-in, edit films/showtimes, enquiries, reset demo |
 
 ## Payments
-Set `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` to a **test** key (`pk_test_…`) to use the real Paystack popup
-(test card `4084 0840 8408 4081`, any future expiry, CVV `408`). Without it, a built-in demo checkout is used.
+A built-in demo checkout (bank transfer, card, USSD) stands in for a real payment provider; no money moves.
+The production build would plug in Paystack or Flutterwave with server-side payment verification.
 
 ## Run / deploy
 ```bash
 npm install
 npm run dev          # http://localhost:3000
 ```
-Deploy: push to GitHub → import in Vercel (Hobby plan) → add the env var → deploy.
+Deploy: push to GitHub → import in Vercel (Hobby plan) → deploy. No environment variables needed.
 Vercel Hobby is for non-commercial use, so the production site should move to a paid plan.
